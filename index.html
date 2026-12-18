@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7f2">
+  <meta name="description" content="منظّمك الشخصي للمهام والعادات والمزاج وتقييم اليوم">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>My Life Planner</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">مساحة صغيرة لحياة أكثر ترتيباً</p>
+        <h1>My Life Planner <span>🌿</span></h1>
+        <p id="todayLabel" class="muted"></p>
+      </div>
+      <button id="installBtn" class="install hidden">تثبيت التطبيق</button>
+    </header>
+
+    <section class="summary card">
+      <div class="summary-head">
+        <div><p class="muted small">إنجاز اليوم</p><strong id="progressText" class="percent">0%</strong></div>
+        <div class="count" id="taskCount">0 / 0 مهام</div>
+      </div>
+      <div class="track"><div id="progressBar" class="bar"></div></div>
+      <p class="muted small" id="encouragement">ابدئي بمهمة واحدة، والباقي حبة حبة.</p>
+    </section>
+
+    <nav class="tabs" aria-label="أقسام المنظّم">
+      <button class="tab active" data-tab="tasks">مهامي</button>
+      <button class="tab" data-tab="habits">عاداتي</button>
+      <button class="tab" data-tab="review">تقييم اليوم</button>
+      <button class="tab" data-tab="stats">إحصائياتي</button>
+    </nav>
+
+    <section id="tasks" class="panel active">
+      <div class="section-title"><div><h2>مهام اليوم</h2><p class="muted small">رتّبي يومك حسب أولوياتك</p></div><span class="pill">قائمة اليوم</span></div>
+      <form id="taskForm" class="add-form">
+        <input id="taskInput" maxlength="100" placeholder="أضيفي مهمة جديدة..." required>
+        <select id="taskTime" aria-label="وقت المهمة">
+          <option>بدون موعد</option><option>بعد الفجر</option><option>الصباح</option><option>الظهر</option><option>العصر</option><option>المساء</option><option>قبل النوم</option>
+        </select>
+        <button class="primary" type="submit">＋ إضافة</button>
+      </form>
+      <div id="taskList" class="task-list"></div>
+      <div class="empty hidden" id="emptyTasks">ما عندك مهام لسه. أضيفي أول مهمة ✨</div>
+    </section>
+
+    <section id="habits" class="panel">
+      <div class="section-title"><div><h2>متابعة العادات</h2><p class="muted small">علّمي على العادة بعد إنجازها</p></div><span class="pill" id="habitCount">0 / 5</span></div>
+      <div id="habitList" class="habit-list"></div>
+      <p class="hint">العادات المقترحة قابلة للتعديل من داخل الكود حالياً.</p>
+    </section>
+
+    <section id="review" class="panel">
+      <h2>كيف كان يومك؟</h2>
+      <p class="muted small">ما في يوم مثالي؛ المهم تلاحظي تقدمك.</p>
+      <div class="field">
+        <label>مزاجك اليوم</label>
+        <div class="moods" id="moods">
+          <button type="button" data-mood="😞" aria-label="سيئ">😞</button>
+          <button type="button" data-mood="😕" aria-label="متعب">😕</button>
+          <button type="button" data-mood="😐" aria-label="عادي">😐</button>
+          <button type="button" data-mood="😊" aria-label="جيد">😊</button>
+          <button type="button" data-mood="🤩" aria-label="ممتاز">🤩</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="rating">تقييم اليوم: <strong id="ratingValue">7</strong> / 10</label>
+        <input id="rating" type="range" min="1" max="10" value="7">
+      </div>
+      <div class="field"><label for="gratitude">حاجة ممتنة ليها اليوم</label><textarea id="gratitude" rows="2" placeholder="حتى لو حاجة بسيطة..."></textarea></div>
+      <div class="field"><label for="reflection">مراجعة اليوم: شنو أنجزتِ وشنو ممكن يتحسن؟</label><textarea id="reflection" rows="4" placeholder="اكتبي أفكارك هنا..."></textarea></div>
+      <button id="saveReview" class="primary wide">حفظ تقييم اليوم</button>
+      <p id="savedMessage" class="success-message" aria-live="polite"></p>
+    </section>
+
+    <section id="stats" class="panel">
+      <h2>نظرة على تقدمك</h2>
+      <p class="muted small">ملخص محفوظ على هذا الجهاز.</p>
+      <div class="stats-grid">
+        <div class="stat card"><span class="muted small">أيام لها تقييم</span><strong id="daysRated">0</strong></div>
+        <div class="stat card"><span class="muted small">متوسط التقييم</span><strong id="averageRating">—</strong></div>
+        <div class="stat card"><span class="muted small">مهام مكتملة اليوم</span><strong id="completedToday">0</strong></div>
+        <div class="stat card"><span class="muted small">عادات اليوم</span><strong id="habitsToday">0/5</strong></div>
+      </div>
+      <h3>آخر 7 أيام</h3>
+      <div id="weeklyList" class="weekly-list"></div>
+      <button id="exportBtn" class="secondary wide">تصدير نسخة احتياطية من بياناتي</button>
+      <label class="secondary wide import-label">استعادة نسخة احتياطية<input id="importInput" type="file" accept="application/json"></label>
+      <p class="hint">بياناتك محفوظة محلياً في المتصفح. امسحي بيانات المتصفح بحذر، واعملي نسخة احتياطية دورياً.</p>
+    </section>
+
+    <footer>خطوة صغيرة كل يوم تصنع فرقاً 💚</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
